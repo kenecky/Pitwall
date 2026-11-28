@@ -139,11 +139,12 @@ export class Race {
       for (const [id, p] of Object.entries(gridPenalties)) {
         if (p >= 10 && p < 99 && this.rng.chance(0.6)) { this.pitStartIds.push(id); delete gridPenalties[id]; pitReason[id] = `nach seiner Startplatzstrafe (${p} Plätze) startet das Team lieber aus der Boxengasse`; }
       }
-      // Ab und zu: Änderungen am Auto unter Parc-fermé-Bedingungen → Start aus der Boxengasse (auch mehrere)
+      // Ab und zu: Änderungen am Auto unter Parc-fermé-Bedingungen → Start aus der Boxengasse (auch mehrere).
+      // Nur KI-Autos: Bei eigenen Autos entscheidet allein der Spieler (z. B. neue Antriebseinheit).
       const extra = this.rng.chance(0.22) ? (this.rng.chance(0.3) ? 2 : 1) : 0;
       const REASONS = ['Änderungen am Setup unter Parc-fermé-Bedingungen', 'neue Teile an der Antriebseinheit über dem Kontingent', 'Getriebewechsel und Setup-Änderungen nach dem Qualifying', 'das Auto wurde nach einem Unfall im Qualifying neu aufgebaut'];
       for (let k = 0; k < extra; k++) {
-        const pool = this.cars.filter(c => !this.pitStartIds.includes(c.id));
+        const pool = this.cars.filter(c => !c.player && !this.pitStartIds.includes(c.id));
         const c = pool[Math.floor(this.rng.next() * pool.length)];
         if (!c) break;
         this.pitStartIds.push(c.id);

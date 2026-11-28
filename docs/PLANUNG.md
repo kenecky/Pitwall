@@ -650,3 +650,8 @@ im Hintergrund. Wir treffen die Entscheidungen an der Boxenmauer – und später
   Verpflichten für 1–3 Jahre (starke Fahrer lehnen schwache Teams ab), Zurückziehen.
   Saisonende: Verpflichtungen, auslaufende Verträge (eigenes Team: Fahrer geht; KI: Spitzenfahrer bleiben meist, sonst
   frei), freie Plätze füllen (starke Teams zuerst, meist der beste freie Fahrer), Meldungen in der Teamzentrale.
+
+### v47 – Kein zufälliger Boxengassenstart für eigene Autos
+- Der zufällige Boxengassenstart vor dem Rennen („Parc-fermé-Änderungen“, „neue Teile an der Antriebseinheit“ …)
+  trifft nur noch KI-Autos. Eigene Autos starten nur noch aus der Boxengasse, wenn der Spieler es selbst verursacht
+  (z. B. echte Strafe aus dem PU-Kontingent, Abwürgen, zu spät in der Startaufstellung).
